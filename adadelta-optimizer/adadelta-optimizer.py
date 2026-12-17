@@ -17,7 +17,7 @@ def adadelta_step(w: list, grad: list, E_grad_sq: list, E_update_sq: list, rho: 
 
     return {
     "new_w" : w + new_w,
-    "new_E_grad_sq" : np.asarray(new_E_grad_sq),
+    "new_E_grad_sq" : new_E_grad_sq,
     "new_E_update_sq" : rho * E_update_sq + (1 - rho) * (new_w ** 2)
     }
     
