@@ -2,11 +2,13 @@ def exponential_moving_average(values: list, alpha: float) -> list:
     """
     Returns the exponential moving average at every position.
     """
-    ema = [0.0] * len(values)
-    ema[0] = values[0]
-    
-    for i in range(1, len(values)):
-        ema[i]  = alpha * values[i] + (1 - alpha) * ema[i - 1]   
-    
-    return ema
-    
+    # Write code here
+    output = []
+    for value in values:
+        if len(output) == 0:
+            result = value
+        else:
+            result = alpha * value + (1 - alpha) * output[-1]
+        output.append(result)
+
+    return output
