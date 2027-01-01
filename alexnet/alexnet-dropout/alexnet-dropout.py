@@ -5,5 +5,11 @@ def dropout(x: torch.Tensor, p: float, training: bool,
     """
     Returns the inverted-dropout output with the shape and dtype of x.
     """
-    return x * mask / (1 - p) if training else x
+    if not training:
+        return x.clone()
+
+    return torch.stack([
+        x[i] * mask[i] / (1 - p)
+        for i in range(len(x))
+    ])
 
